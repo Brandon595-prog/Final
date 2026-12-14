@@ -1,0 +1,88 @@
+#pragma once 
+#ifndef BRANDON_FINAL_H 
+#define BRANDON_FINAL_H 
+
+#include <string> 
+#include <map> 
+#include <vector>
+#include <list>
+
+ using namespace std;
+
+class Orders {
+	private:
+		int OrderID; 
+		int prodID;
+		int stationID;
+		
+	public:
+        int quantityOrdered;  
+        int quantityComplete; 
+        string Priority; 
+        string Status; 
+        string dueDate;
+        string productName; 
+        string productCategory; 
+        string productTime; 
+        double costPerUnit;
+        string stationName; 
+        string Department; 
+        string OpStatus; 
+
+	int getOrderID() = const {return OrderID};
+	int setOrderID(int& newOrder){
+	if (!newOrder < 0){
+		newOrder = OrderID;
+	}
+	} 
+	
+	int getProdID() = const {return prodID}; 
+	int setProdID(int& newProd){
+		if (!newProd < 0){
+		newProd = prodID;
+		}
+	} 
+	
+	int getStationID() = const {return stationID}; 
+	int setStationID(int& newStation){
+		if (!newStation < 0){
+			newStation = stationID;
+		}
+	} 
+	
+	void displayOrders(const map<int, Orders>& orders);
+	void addOrders(map<int ,Orders>& orders); 
+	void updateOrders(map<int, Orders>& orders); 
+	void filterOrders(const map<int, Orders>& orders);
+	void station(map<int, Orders>& orders);  
+	void searchOrder(map<int, Orders>& orders);
+ 	void displayProducts(const vector<Orders>& products);
+ 	void displayStations(const list<Orders>& station);
+ 	void report(const map<int, Orders>& orders);
+
+};
+
+
+
+
+
+
+
+
+
+
+template<typename T>
+void outputProducts(vector<string>& products); 
+
+
+template<typename T> 
+void outputWorkstations(list<string>& station); 
+
+template<typename T> 
+void outputOrders(map<int, Orders> orders);
+
+
+
+
+
+#endif

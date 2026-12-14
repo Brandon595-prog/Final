@@ -1,0 +1,368 @@
+#include <iostream> 
+#include <map> 
+#include <list> 
+#include <vector> 
+#include <string>
+#include "final.h"
+#include <algorithm>
+#include <fstream> 
+
+using namespace std;
+
+
+void displayOrders(const map<int ,Orders>& orders)
+{
+cout << "ORDERS \n"; 
+int number = 0;
+for (Orders o :: orders){
+	cout << number++ << ") " << o.getOrderID() << o.getProdID() << o.quantityOrdered << o.quantityCompleted << o.status << o.Priority;
+}
+
+
+string choice = "";
+      cout << "enter 'back' to go back to menu\n"; 
+          cout << "Command"; 
+          cin >> choice;
+          if (choice == "back"){
+                  displayMenu();
+          } else {
+                  cout << "Not valid please enter valid command!";
+          }
+
+
+}
+
+ void displayMenu(){
+ 
+ int choice = 0;
+ 
+ cout << "Welcome to the order tracking Application!\n"; 
+ while (choice != 8){
+cout  << "What would you like to do today?\n"
+ << "1. See all orders \n" 
+ << "2. See all products\n"
+ << "3. See all stations\n"
+ << "4. add an order \n"
+ << "5. update/search an order\n" 
+ << "6. filter order data\n"
+ << "7. generate reports\n"
+ << "8. exit the application";
+
+ cout << "command: "; 
+ cin << choice; 
+
+ 	if (choice == 1){
+		displayOrders();
+	 } else if (choice == 2){
+		displayProducts();
+	 } else if (choice == 3){
+		displayStations(); 
+	 } else if (choice == 4){
+		addOrders();
+	 } else if (choice == 5){
+		updateOrders();
+	 } else if (choice == 6){
+		filterOrders();
+	 } else if (choice == 7){
+		report();
+	 } else if (choice == 8){
+		cout << "Goodbye!";
+		break;
+	 }
+ }
+ } 
+ 
+
+
+
+
+void addOrders(map<int, Orders>& orders)
+{
+ int id = 0;
+ int product = 0; 
+ int amount = 0; 
+ int completed = 0; 
+ int stationID = 0; 
+ string dueDate = "";
+ string priority = "";
+ string status = "pending"; 
+
+cout << "Please enter the order id"; 
+cin >> id; 
+
+	if (id < 0) 
+	{
+	cout << "ID cannot be less than zero!"; 
+	return; 
+	} 
+
+	auto find = find_if(orders.begin(), orders.end(), id); 
+
+	if (orders.end()) {
+		cout << "ID already exists!";
+	}
+
+	Orders order; 
+
+cout << "Please enter the id of the product you creating the order for."; 
+cin >> product;
+
+if (!products.contain(product)) {
+	cout << "Product does not exists";
+
+} 
+
+	order.prodID = product; 
+
+
+
+cout << "how many are needed: "; 
+cin >> amount; 
+order.quantityOrdered = amount; 
+
+order.quantityCompleted = completed;
+
+order.stationID = stationID;
+char choice;
+cout << "Please select between 3 priorities \n" 
+<< "A. High \n"
+<< "B. Medium \n" 
+<< "C. Low \n" 
+<< "Priority: "; 
+
+if (choice == 'A'){
+	priority = "High";
+} else if (choice == 'B'){
+	priority = "Medium";
+} else if (choice == 'C'){
+	priority = "Low";
+}
+order.Priority = priority;
+
+order.Status = status;
+cout << "Please enter the date the order is due: ";
+getline(cin, dueDate);
+
+order.dueDate = dueDate;
+
+orders.push_back({id, order}); 
+
+cout << "Order added!";  
+
+displayMenu(); 
+}
+
+
+
+
+
+
+ 
+void updateOrders(map<Orders>& orders){
+
+int id = 0;
+int amount = 0;
+int complete = 0; 
+string status = ""; 
+string priority = ""; 
+int stationID = 0; 
+int product = 0; 
+ 
+cout << "Please enter the order id you going to search: "; 
+cin >> id; 
+
+if (!orders.contains(id))
+{
+	cout << "Order not found";
+	return;
+}
+
+cout << "CURRENT DATA: \n" 
+<< orders.at(id).getProdID() << "\n"
+<< orders.at(id).quantityOrdered << "\n" 
+<< orders.at(id).quantityCompleted << "\n"
+<< orders.at(id).getStationID() << "\n"
+<< orders.at(id).Priority << "\n"
+<< orders.at(id).Status << "\n" 
+<< orders.at(id).dueDate << endl; 
+
+string choice2 = ""; 
+cout << "Would you to like to update it's information?\n"; 
+cout << ">> "; 
+cin >> choice2; 
+if (choice2 == "Yes"){
+	
+} else {
+	cout << "update cancelled"; 
+	return;
+}
+
+
+
+string choice = "";
+cout << "Do you need to assign the order to a station?(yes,no)\n"
+cout << ">> "
+cin >> choice; 
+
+if (choice == "yes"){
+
+	cout << "Please enter the id of the station you want to use\n"; 
+	cout << stationID
+
+	int checkID = getStationID(); 
+
+	if (station.contains(checkID)){
+		if (station.at(checkID).OpStatus = "Operational"){
+			orders.at(id).setStationID(checkID); 
+			cout << "Order successful assigned";
+		} else {
+			cout << "Workstation not available";
+		}
+	} 
+}
+
+
+
+
+cout << "Please enter the new information. ";
+
+cout << "quantity completed: "; 
+cin >> complete;
+orders.at(id).quantityCompleted = complete;
+
+cout << "Priority: "; 
+cin >> priority;
+
+if (priority == "High" || priority == "Medium" || priority == "Low"){
+
+orders.at(id).Priority = priority;
+} else {
+	cout << "Please make sure the priority statuses are High, Medium, or Low";
+	
+}
+
+cout << "Status: "; 
+cin >> status; 
+
+if (status == "Pending" || status == "In-Progress" || priority == "On-Hold"){
+
+ orders.at(id).Status = status;
+ } else {
+         cout << "Please make sure the statuses are Pending, In-Progress, or On-Hold";
+         
+ }
+
+ cout << "All data has been updated";
+
+displayMenu();
+} 
+void filterOrders(const map<Orders>& orders){
+string choice = "";
+
+	auto filter = sort(orders.begin(), orders.end() getOrderID());
+	displayOrders();
+	cout << "enter 'back' to go back to menu\n"; 
+	cout << "Command"; 
+	cin >> choice;
+	if (choice == "back"){
+		displayMenu();
+	} else {
+		cout << "Not valid please enter valid command!";
+	}
+
+ 
+}
+
+void displayProducts(const vector<string>& products){
+int number = 0;
+	cout << "All products \n";
+ for (Orders p :: products){
+	cout << number++ << ".)" << p.productName << p.productCategory <<  p.productTime << costPerUnit << "\n";
+ }
+
+string choice = "";
+     cout << "enter 'back' to go back to menu\n"; 
+         cout << "Command"; 
+         cin >> choice;
+         if (choice == "back"){
+                 displayMenu();
+         } else {
+                 cout << "Not valid please enter valid command!";
+         }
+
+}
+
+void displayStations(const list<string>& station){
+int number = 0;
+	for (Orders s :: station){
+	cout << number++ << ".)" << s.stationName << s.Department << s.OpStatus << "\n"; 
+	}
+
+
+	string choice = "";
+        cout << "enter 'back' to go back to menu\n"; 
+          cout << "Command"; 
+          cin >> choice;
+          if (choice == "back"){
+                  displayMenu();
+          } else {
+                  cout << "Not valid please enter valid command!";
+          }
+
+
+} 
+
+
+
+
+void report(const map<int, Orders>& orders){
+
+int stations = 0;
+int orders = 0; 
+int ordersPending = 0; 
+int ordersin-progress = 0; 
+int orderson-hold = 0; 
+int total = 0; 
+int totalRemaining = 0;
+int totalCost =0; 
+int average = 0; 
+
+orders = count(orders.begin(), orders.end(), OrderID); 
+
+ordersPending = count(orders.begin(), orders.end(), Pending); 
+ordersin-progress = count(orders.begin(), orders.end(), in-progess); 
+orderson-hold = count(orders.begin(), orders.end(), on-hold); 
+
+total = accumulate(orders.begin(), orders.end(), quantityComplete); 
+totalRemaining = accumulate(orders.begin(), orders.end(), quantityOrdered);
+
+totalCost = accumulate(orders.begin(), orders.end(), costPerUnit); 
+
+stations = count(orders.begin(), orders.end(), StationID); 
+
+cout << "WORKSHOP REPORT\n"
+<< "you currently have " << orders << " orders\n "
+<< ordersPending << " are pending " << ordersin-progress << " are in-progress " << orderson-hold << " are on-hold\n" 
+<< "currently a total of " << total << " Units have been produced " << "there are still " << total - totalRemaining << " Units left\n"
+<< "Current Costs total up to " << totalCost << "\n" 
+<< "On avergae we get about " << average << " Units per order";
+
+
+
+
+}
+
+ template<typename T>
+ T outputFile(T filename, T dataName){
+ 	ofstream outputfile(filename);
+
+ 
+ } 
+  
+  
+ template<typename T> 
+ T inputFile(T filename, T dataName); 
+
+
+
+
