@@ -3,6 +3,7 @@
 #include <iostream> 
 #include <fstream> 
 #include <algorithm>
+#include <limits>
 using namespace std; 
 
 void displayMenu(  map<int, Orders>&orders,
@@ -11,7 +12,7 @@ void displayMenu(  map<int, Orders>&orders,
 ){
 int choice = 0;
  cout << "Welcome to the order tracking Application!\n"
- << "--------------------------------------------------"; 
+ << "--------------------------------------------------\n"; 
   while (choice != 9){
  cout  << "What would you like to do today?\n"
   << "1. See all orders \n" 
@@ -27,7 +28,13 @@ int choice = 0;
 
   cout << "command: "; 
   cin >> choice;
-  
+  	  if (cin.fail()){
+         cout << "invalid command\n";
+        cin.clear();
+	cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        continue;
+        }
+
   Orders order; 
 
          if (choice == 1){
@@ -46,18 +53,28 @@ int choice = 0;
                  order.sortOrders(orders);
           } else if (choice == 8){
                  order.report(orders, products);
- 
           } else if (choice == 9){
                 cout << "Bye!";
                 break;
-          }
+          } else {
+		cout << "Invalid command!";
+		continue;
+	  }
+	if (choice <= 0){
+	cout << "invalid command";
+	continue;
+	}
+	// google because if you entered letters the while will loop indefinelty
+	
   }
 
 
 }
  
 int main(){
-	
+	// current strucuture lies completly on getters and setters for adding updating and display like wise i would find that means you cant just make a contianer
+	// so i had to make them all setters to on boot of the program add everything into the contianer plus anything from the output file.
+	// it was same for all the containers and really annoying.
 	map<int, Orders>orders = {};
 	Orders order;
         order.setProdID(6);  order.setquantityOrdered(32); order.setquantityComplete(12); order.setPriority("Medium"); order.setStatus("in-progress"); order.setStationID(1002); order.setdueDate("December 2nd, 2026");

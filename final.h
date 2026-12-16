@@ -31,10 +31,17 @@ class Orders {
 
 	public:
 
-	 
+	// at times errors because of the current sturcture set up in way that would not work
+	// ai and google helped with ways of imporving the structure. such as making all data private with getters and setters. 
 	
 
-
+	// at first i was not sure how to use data from different contianers for one map?
+	// i could have just made the id's getters and setters the algorithms might have 
+	// been simplier just had to search by id for data to make sure it exists (maybe)
+	// but im glad with the choice i made, at some points in the code it does pair data together
+	// for a function
+	// but i went with a class of three contianers and there all getters and setters so that i can use the class
+	// to get any data from the containers and use for a another containers purpose.
         int getquantityOrdered() const {return quantityOrdered;}
         int setquantityOrdered(int newQuantity){
         if (newQuantity >= 0){
@@ -195,7 +202,7 @@ void displayMenu(  map<int, Orders>&orders,
 
 
 
-
+// input and output file functions (orders only)
  template<typename T>
  void outputFile(map<int, T>& orders){
         ofstream output("orders.txt");

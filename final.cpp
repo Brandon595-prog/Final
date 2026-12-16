@@ -10,7 +10,8 @@
 #include <iomanip>
 #include <cctype>
 using namespace std;
-
+// Ai was used to explain and clarify compiler errors
+// as I would code functions i would use ai along the way to help check the syntax of the functions 
 
 void Orders::displayOrders(const map<int, Orders>& orders)
 {
@@ -30,7 +31,12 @@ void Orders::displayOrders(const map<int, Orders>& orders)
 
 
 
+// throughout the add and update functions ai was used and helpful in exaplaing and correcting the algortihms used in the functions as 
+// some use the continaer and class as themethod of retrieveing the data from the getters
 
+
+// for the validating the functions i used a sequence of while loops to make sure the user couldn't skip over 
+// ceetain parts with bad data 
 void Orders::addOrders(map<int, Orders>& orders, vector<Orders>& products, list<Orders>& stations)
 {
  int id = 0;
@@ -43,34 +49,36 @@ void Orders::addOrders(map<int, Orders>& orders, vector<Orders>& products, list<
 
  string status = "pending"; 
 string v1 = "";
-while (v1 != "true"){
-cout << "Please enter the order id: "; 
-cin >> id; 
-	if (id < 0) 
-	{
-	cout << "ID cannot be less than zero!\n"; 
-	return; 
-	} 
+	while (v1 != "true"){
+		cout << "Please enter the order id: "; 
+		cin >> id; 
+			if (id < 0) 
+			{
+				cout << "ID cannot be less than zero!\n"; 
+				return; 
+			} 
 
-	auto find = find_if(orders.begin(), orders.end(), [id] (const auto& orders) {return orders.first == id;});
+				auto find = find_if(orders.begin(), orders.end(), [id] (const auto& orders) {return orders.first == id;});
 
-	if (find != orders.end()) {
-		cout << "ID already exists!\n";
-	}
+				if (find != orders.end()) {
+					cout << "ID already exists!\n";
+				}
 	v1 = "true";
 }
 	Orders order; 
 	string v = "";
-while (v != "true"){
-cout << "Please enter the id of the product you creating the order for.\n";
-cout << "<<"; 
-cin >> product;
-	if (product == 0){
-	cout << "product ID cannot be zero\n";
-	continue;
-	}
 
-auto it = count_if(products.begin(), products.end(), [product] (const Orders& products) {return products.getProdID() == product;}); 
+while (v != "true"){
+	cout << "Please enter the id of the product you creating the order for.\n";
+	cout << "<<"; 
+	cin >> product;
+
+		if (product == 0){
+			cout << "product ID cannot be zero\n";
+			continue;
+		}
+
+		auto it = count_if(products.begin(), products.end(), [product] (const Orders& products) {return products.getProdID() == product;}); 
 
 	if (it == 0){
 		cout << "could not find product!\n";
@@ -85,42 +93,43 @@ auto it = count_if(products.begin(), products.end(), [product] (const Orders& pr
 
 string v2 = "";
 while (v2 != "true"){
-cout << "how many are needed: \n";
-cout << "<<"; 
+	cout << "how many are needed: \n";
+	cout << "<<"; 
 
 
-if (!(cin >> amount)){
-	cout << "You must have number above zero\n\n";
-	continue;
-} else if (amount <= 0){
-cout << "You must have a number.\n\n";
-        continue;
+		if (!(cin >> amount)){
+			cout << "You must have number above zero\n\n";
+			continue;
+		} else if (amount <= 0){
+			cout << "You must have a number.\n\n";
+        		continue;
 
-} 
-order.setquantityOrdered(amount);
-cout << "\nCompleted is set to zero\n";
-order.setquantityComplete(completed);
+		} 
+	order.setquantityOrdered(amount);
+	cout << "\nCompleted is set to zero\n";
+	order.setquantityComplete(completed);
+
 v2 = "true";
 }
 v2 = "";
 while(v2 != "true"){
-cout << "Please enter a stationID or enter 0\n";
-if (!(cin >> stationID)){
-cout << "Incorrect input";
-continue;
-} else if (stationID == 0) {
-v2 = "true";
+	cout << "Please enter a stationID or enter 0\n";
+		if (!(cin >> stationID)){
+			cout << "Incorrect input";
+			continue;
+		} else if (stationID == 0) {
+			v2 = "true";
 
-} else {
- auto it = count_if(stations.begin(), stations.end(), [stationID] (const Orders& stations) {return stations.getStationID() == stationID;});  
-        if (it != 0){
-                order.setStationID(stationID);
-        } else {
-        cout << "Station was not found!\n\n";
-        continue;
-        } 
-v2 = "true";
-}
+		} else {
+ 		auto it = count_if(stations.begin(), stations.end(), [stationID] (const Orders& stations) {return stations.getStationID() == stationID;});  
+        		if (it != 0){
+                		order.setStationID(stationID);
+        		} else {
+        			cout << "Station was not found!\n\n";
+        			continue;
+        		} 
+		v2 = "true";
+		}
 }
 v2 = "";
 
@@ -154,10 +163,10 @@ while(v2 != "true"){
 cout << "Please enter the date the order is due: ";
 cin >> dueDate;
 
-if (dueDate == ""){
-cout << "Due Date cannot be empty.\n\n";
-continue;
-}
+	if (dueDate == ""){
+	cout << "Due Date cannot be empty.\n\n";
+	continue;
+	}
 v2 = "true"; 
 }
 
@@ -176,7 +185,9 @@ cout << "Order added!";
 
 
 
-
+// when i got to the building the code for business i took a look at my current struture and knew that besides
+// using the current getters from when you enter the id the data loads in the algorithms are the best way to the data required
+// to verify everything
 void Orders::updateOrders(map<int, Orders>& orders, list<Orders>& stations){
 
 int id = 0;
@@ -187,7 +198,7 @@ string priority = "";
 int stationID = 0; 
 int product = 0; 
 
-
+// takes and searches orders to make sure id exists
 string v = "";
 while (v != "true"){
 cout << "Please enter the order id you going to search: "; 
@@ -205,19 +216,21 @@ cin >> id;
          }
 	v = "true";
 }
+//used the at function and the id to display current data
+// also used at fucntion for business rules validation
 v = "";
-cout << "CURRENT DATA: \n" 
-<< orders.at(id).getProdID() << "\n"
-<< "\n"
-<< orders.at(id).getquantityOrdered() << "\n"
-<< "\n" 
-<< orders.at(id).getquantityComplete() << "\n"
-<< "\n"
-<< orders.at(id).getStationID() << "\n"
-<< "\n"
-<< orders.at(id).getPriority() << "\n"
-<< "\n"
-<< orders.at(id).getStatus() << "\n"
+cout << "CURRENT DATA: \n" << 
+"Product ID: " << orders.at(id).getProdID() << "\n"
+<< "\n" <<
+"Amount Ordered: "<< orders.at(id).getquantityOrdered() << "\n"
+<< "\n" <<
+"Amount Complete: "<< orders.at(id).getquantityComplete() << "\n"
+<< "\n" <<
+"Work Station ID: "<< orders.at(id).getStationID() << "\n"
+<< "\n" <<
+"Priority level: "<< orders.at(id).getPriority() << "\n"
+<< "\n" <<
+"Status: " << orders.at(id).getStatus() << "\n"
 << "\n" 
 << orders.at(id).getdueDate() << endl; 
 
@@ -228,9 +241,9 @@ cin >> choice2;
 
 
 if (orders.at(id).getStatus() == "complete"|| orders.at(id).getStatus() == "cancelled"){
-cout << "You can update orders that have completed or cancelled";
+cout << "You can't update orders that have completed or cancelled";
 return;
-
+// function asks before assigning stations thought it be more of ease for user.
 } else if (choice2 == "yes"){
 string choice = "";
 cout << "Do you need to assign the order to a station? (yes,no)\n";
@@ -310,6 +323,9 @@ cout << "Status: (pending, in-progress, on-hold, cancelled, complete)";
 cout << ">> ";
 cin >> status; 
 string vS = "";
+// when it got using algorithms to check data from another algorithm i used ai to help check the syntax after i made changes 
+// rather than trying to read the complier, the ai only explain the fix it never showed code.
+// thi if checks the order first to see if the station is assigned
 if ( status == "in-progress" || priority == "on-hold"){
 	int stationID = orders.at(id).getStationID();
 	 auto find = count_if(orders.begin(), orders.end(), [stationID] (const auto& orders) {return orders.second.getStationID() == stationID;});
@@ -337,6 +353,7 @@ if ( status == "in-progress" || priority == "on-hold"){
 	 } else if (status == "cancelled"){
 	orders.at(id).setStatus(status);
 	v = "true";
+// makes sure the quota is met before setting the order to complete
 	 } else if (status == "complete"){
 		if  (orders.at(id).getquantityOrdered() != orders.at(id).getquantityComplete()){
 			cout << "Your order has not met completion requirements!\n\n";
@@ -353,6 +370,7 @@ if ( status == "in-progress" || priority == "on-hold"){
          cout << "Please make sure the statuses are pending, in-progress, or on-hold, completed or cancelled\n\n";
          continue;
  }
+
 }
 
  cout << "All data has been updated";
@@ -366,7 +384,9 @@ cout << "Update cancelled!\n\n";
 }
 }
 
-
+// my thoughts here are i wanted to allow the user to choose what they wanted to see to an extent
+// so i code a little while loop for choices and got inspiration form my displays and other algorithms
+// to make it that user can filter the orders by priority or status of their choice.
 void Orders::filterOrders(const map<int, Orders>& orders){
 string choice = "";
 string filter = "";
@@ -504,6 +524,10 @@ int number = 0;
 
 
 
+// i mostly used accumulate to get all the values execept the amount of order id i did use ai to with help on algortihms early on but after i got the hang
+// of it it was basically copy and paste a little biggest problem was getting the cost per unit and muilpty that by order completed
+// because they were on 2 separate containers so ai was useful in making the idea of using the prodID from orders to get the prodID from products and return the cost per unit
+// then get the current order completed and muilply them together, ai helped me correct syntax.
 
 void Orders::report(const map<int, Orders>& orders, const vector<Orders>& products){
 
