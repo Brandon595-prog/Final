@@ -1,0 +1,23 @@
+WORKSHOP REPORT
+------------------------------------------------------------
+------------------------------------------------------------
+you currently have 10 orders
+               1 are pending
+               5 are in-progress
+               1 are on-hold
+currently a total of 157 Units have been produced there are still -79 Units left
+         1 have been completed
+         1 have been cancelled
+
+       we have 2 orders on High priority
+              5 on Medium priority
+              2 on Low priority
+there are also 2 of orders on High priority that are not done
+
+station 1001 has 3 orders on hand
+station 1002 has 4 orders on hand
+station 1003 has 2 orders on hand
+station 1004 has 1 orders on hand
+
+Current Costs total up to 1050
+On average we get about 23 Units per order

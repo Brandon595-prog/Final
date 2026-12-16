@@ -31,109 +31,138 @@ class Orders {
 
 	public:
 
-	Orders(int prodID =0, int quantityOrdered =0, int quantityComplete =0, string Priority= "", string Status ="", int stationID=0, string dueDate=""); 
+	 
 	
 
 
         int getquantityOrdered() const {return quantityOrdered;}
-        int setquantityOrdered(int& newQuantity){
+        int setquantityOrdered(int newQuantity){
         if (newQuantity >= 0){
-              return  newQuantity = quantityOrdered;
+              return  quantityOrdered =newQuantity;
         } else {
 		throw invalid_argument("quantity can't less than zero");
         }
         } 
 
         int getquantityComplete() const {return quantityComplete;}
-        int setquantityComplete(int& newComplete){
+        int setquantityComplete(int newComplete){
         if (newComplete >= 0){
-              return  newComplete = quantityComplete;
+              return  quantityComplete = newComplete;
         } else {
 		throw invalid_argument("quantity can't less than zero");
         }
         } 
 
         string getPriority()  const {return Priority;}
-        string setPriority(string& newPriority){
+        string setPriority(string newPriority){
         if (newPriority != ""){
-	return newPriority = Priority;
+	return Priority = newPriority;
         } else {
-		throw invalid_argument("Text cannot be empty");
+		throw invalid_argument(" Priority Text cannot be empty");
 
         }
         } 
 
           string getStatus()  const {return Status;}
-        string setStatus(string& newStatus){ 
+        string setStatus(string newStatus){ 
         if (newStatus != ""){
-        return newStatus = Status;
+        return Status = newStatus;
         } else {
-		throw invalid_argument("Text cannot be empty");
+		throw invalid_argument("Status Text cannot be empty");
 
         }
         } 
 
           string getdueDate() const {return dueDate;} 
-        string setdueDate(string& newdueDate){ 
+        string setdueDate(string newdueDate){ 
         if (newdueDate != ""){
-        return newdueDate = dueDate;
+        return dueDate = newdueDate;
         } else {
-	throw invalid_argument("Text cannot be empty");
+	throw invalid_argument("Due date Text cannot be empty");
         }
         } 
 
           string getproductName() const {return productName;} 
-        string setproductName(string& newproductName){ 
+        string setproductName(string newproductName){ 
         if (newproductName != ""){
-        return newproductName = productName;
+        return productName = newproductName;
         } else {
-		throw invalid_argument("Text cannot be empty");
+		throw invalid_argument("Product name Text cannot be empty");
         }
         } 
 
 	  string getproductCategory()  const {return productCategory;} 
-        string setproductCategory(string& newproductCategory){ 
+        string setproductCategory(string newproductCategory){ 
         if (newproductCategory != ""){
-        return newproductCategory = productCategory;
+        return productCategory = newproductCategory;
         } else {
-		throw invalid_argument("Text cannot be empty");
+		throw invalid_argument("Product Category Text cannot be empty");
         }
         } 
 
 	  string getproductTime() const {return productTime;}
-        string setproductTime(string& newproductTime){ 
+        string setproductTime(string newproductTime){ 
         if (newproductTime != ""){
-        return newproductTime = productTime;
+        return productTime = newproductTime;
         } else {
-		throw invalid_argument("Text cannot be empty");
+		throw invalid_argument("Product Time Text cannot be empty");
         }
         } 
 
-	double getcostPerUnit()  const {return costPerUnit;} 
+	double getcostPerUnit()  const {return costPerUnit;}
+	double setcostPerUnit(double newcostPerUnit){
+		if (newcostPerUnit >= 0){
+			return costPerUnit = newcostPerUnit;
+		} else {
+			throw invalid_argument("Cost per Unit cannot be zero");
+		}
+	} 
 
 	string getstationName()   const {return stationName;} 
+	string setstationName(string newstationName){
+		if (newstationName != ""){
+			return stationName = newstationName;
+		}else {
+			throw invalid_argument("New Station Name cannot be empty");
+		}
+	}
 
 	string getDepartment()  const {return Department;}
+	 string setDepartment(string newDepartment){
+                if (newDepartment != ""){
+                        return Department = newDepartment;
+                }else {
+                        throw invalid_argument("New Department cannot be empty");
+                }
+        }
+
 
 	string getOpStatus()  const {return OpStatus;}
+	 string setOpStatus(string newOpStatus){
+                if (newOpStatus != ""){
+                        return OpStatus = newOpStatus;
+                }else {
+                        throw invalid_argument("New Operating Status cannot be empty");
+                }
+        }
 
 
 
  
 	
 	int getProdID()  const {return prodID;}
-	int setProdID(int& newProd){
-		if (newProd <= 0){
-	return	newProd = prodID;
+	int setProdID(int newProdID){
+		if (newProdID >= 0){
+	return	prodID = newProdID;
 		} else {
 			throw invalid_argument("Order ID cannot be less than zero");
 		}
 	} 
 	
 	int getStationID() const {return stationID;} 
-	int setStationID(int& newStation){
-		if (newStation <= 0){
-		return	newStation = stationID;
+	int setStationID(int newStation){
+		if (newStation >= 0){
+		return	stationID = newStation;
 		} else {
 			throw invalid_argument("Station ID cannot be less than zero");
 		}
@@ -142,14 +171,14 @@ class Orders {
 	 
 	
 	void displayOrders(const map<int, Orders>& orders);
-	void addOrders(map<int ,Orders>& orders, vector<Orders>& products); 
+	void addOrders(map<int ,Orders>& orders, vector<Orders>& products, list<Orders>& stations); 
 	void updateOrders(map<int, Orders>& orders, list<Orders>& stations); 
 	void filterOrders(const map<int, Orders>& orders);
 	void sortOrder(map<int, Orders>& orders);
  	void displayProducts(const vector<Orders>& products);
- 	void displayStations(const list<Orders>& station);
+ 	void displayStations(const list<Orders>& stations);
  	void sortOrders(map<int, Orders>& orders);
-	void report(const map<int, Orders>& orders);
+	void report(const map<int, Orders>& orders, const vector<Orders>& products);
 	
 };
 

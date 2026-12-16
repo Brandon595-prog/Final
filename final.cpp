@@ -8,17 +8,18 @@
 #include <fstream> 
 #include <numeric>
 #include <iomanip>
+#include <cctype>
 using namespace std;
 
 
 void Orders::displayOrders(const map<int, Orders>& orders)
 {
 		
-		cout << fixed << setprecision(5) << "ALL Orders";
-		cout << "-----------------------------------------";
+		cout << fixed << setprecision(5) << "ALL Orders\n";
+		cout << "-----------------------------------------\n";
 		for (const auto& [id, o] : orders){
-		cout << id  << ") "  << " " << setw(5) << o.getProdID() << " " << setw(5) << o.getquantityOrdered()
-		 << " " << setw(5) << o.getquantityComplete() <<" " << setw(10) << o.getStatus() << " " << setw(10) << o.getPriority()<< " " << setw(10) << o.getstationName() << "\n";
+		cout << id  << ") "  << " " << o.getProdID() << " "  << o.getquantityOrdered()
+		 << " "  << o.getquantityComplete() <<" "  << o.getStatus() << " " << setw(10) << o.getPriority()<< " "  << o.getstationName() << " " << o.getdueDate() << "\n";
 	}
 }
 
@@ -30,7 +31,7 @@ void Orders::displayOrders(const map<int, Orders>& orders)
 
 
 
-void Orders::addOrders(map<int, Orders>& orders, vector<Orders>& products)
+void Orders::addOrders(map<int, Orders>& orders, vector<Orders>& products, list<Orders>& stations)
 {
  int id = 0;
  int product = 0; 
@@ -39,87 +40,144 @@ void Orders::addOrders(map<int, Orders>& orders, vector<Orders>& products)
  int stationID = 0; 
  string dueDate = "";
  string priority = "";
+
  string status = "pending"; 
-
-cout << "Please enter the order id"; 
+string v1 = "";
+while (v1 != "true"){
+cout << "Please enter the order id: "; 
 cin >> id; 
-
 	if (id < 0) 
 	{
-	cout << "ID cannot be less than zero!"; 
+	cout << "ID cannot be less than zero!\n"; 
 	return; 
 	} 
 
 	auto find = find_if(orders.begin(), orders.end(), [id] (const auto& orders) {return orders.first == id;});
 
 	if (find != orders.end()) {
-		cout << "ID already exists!";
+		cout << "ID already exists!\n";
 	}
-
+	v1 = "true";
+}
 	Orders order; 
-
-cout << "Please enter the id of the product you creating the order for."; 
+	string v = "";
+while (v != "true"){
+cout << "Please enter the id of the product you creating the order for.\n";
+cout << "<<"; 
 cin >> product;
+	if (product == 0){
+	cout << "product ID cannot be zero\n";
+	continue;
+	}
 
 auto it = count_if(products.begin(), products.end(), [product] (const Orders& products) {return products.getProdID() == product;}); 
 
-if (it == 0){
-	cout << "could not find product!";
-	return;
-}else {
-order.setProdID(product);
+	if (it == 0){
+		cout << "could not find product!\n";
+		continue;
+	}else { 
+	order.setProdID(product);
+	v = "true";
+	}
 }
 
 
 
+string v2 = "";
+while (v2 != "true"){
+cout << "how many are needed: \n";
+cout << "<<"; 
 
 
-cout << "how many are needed: "; 
-cin >> amount; 
+if (!(cin >> amount)){
+	cout << "You must have number above zero\n\n";
+	continue;
+} else if (amount <= 0){
+cout << "You must have a number.\n\n";
+        continue;
+
+} 
 order.setquantityOrdered(amount);
-
+cout << "\nCompleted is set to zero\n";
 order.setquantityComplete(completed);
+v2 = "true";
+}
+v2 = "";
+while(v2 != "true"){
+cout << "Please enter a stationID or enter 0\n";
+if (!(cin >> stationID)){
+cout << "Incorrect input";
+continue;
+} else if (stationID == 0) {
+v2 = "true";
 
-order.setStationID(stationID);
+} else {
+ auto it = count_if(stations.begin(), stations.end(), [stationID] (const Orders& stations) {return stations.getStationID() == stationID;});  
+        if (it != 0){
+                order.setStationID(stationID);
+        } else {
+        cout << "Station was not found!\n\n";
+        continue;
+        } 
+v2 = "true";
+}
+}
+v2 = "";
+
+while(v2 != "true"){
 char choice;
 cout << "Please select between 3 priorities \n" 
 << "A. High \n"
 << "B. Medium \n" 
 << "C. Low \n" 
 << "Priority: "; 
-
-if (choice == 'A')
-{
-	priority = "High";
-} else if (choice == 'B'){
-	priority = "Medium";
-} else if (choice == 'C'){
-	priority = "Low";
-}
+cin >> choice;
+	if (choice == 'A')
+	{
+		priority = "High";
+	} else if (choice == 'B'){
+		priority = "Medium";
+	} else if (choice == 'C'){
+		priority = "Low";
+	} else {
+		continue;
+	}	
+cout << "priority set\n\n";
 order.setPriority(priority);
-
+v2 = "true";
+}
+v2 = "";
+cout << "Status is auto set to pending\n\n";
 order.setStatus(status);
+v2 = "";
+while(v2 != "true"){
 cout << "Please enter the date the order is due: ";
-getline(cin, dueDate);
+cin >> dueDate;
+
+if (dueDate == ""){
+cout << "Due Date cannot be empty.\n\n";
+continue;
+}
+v2 = "true"; 
+}
 
 order.setdueDate(dueDate); 
 
 orders.insert({id, order}); 
 
 cout << "Order added!";  
-
- 
-
-outputFile(orders);
-}
+ outputFile(orders);
+} 
 
 
 
 
 
 
- 
-void Orders::updateOrders(map<int, Orders>& orders, list<Orders>& station){
+
+
+
+void Orders::updateOrders(map<int, Orders>& orders, list<Orders>& stations){
 
 int id = 0;
 int amount = 0;
@@ -128,54 +186,110 @@ string status = "";
 string priority = ""; 
 int stationID = 0; 
 int product = 0; 
- 
+
+
+string v = "";
+while (v != "true"){
 cout << "Please enter the order id you going to search: "; 
 cin >> id; 
 
+	if (id <= 0){
+	cout << "ID cannot be less than zero\n\n";
+	continue;
+	}
    auto find = find_if(orders.begin(), orders.end(), [id] (const auto& orders) {return orders.first == id;});
 
-         if (find != orders.end()) {
-                 cout << "ID already exists!";
+         if (find == orders.end()) {
+                 cout << "ID does not exists!";
+                 continue;
          }
-
-
+	v = "true";
+}
+v = "";
 cout << "CURRENT DATA: \n" 
 << orders.at(id).getProdID() << "\n"
-<< orders.at(id).getquantityOrdered() << "\n" 
+<< "\n"
+<< orders.at(id).getquantityOrdered() << "\n"
+<< "\n" 
 << orders.at(id).getquantityComplete() << "\n"
+<< "\n"
 << orders.at(id).getStationID() << "\n"
+<< "\n"
 << orders.at(id).getPriority() << "\n"
-<< orders.at(id).getStatus() << "\n" 
+<< "\n"
+<< orders.at(id).getStatus() << "\n"
+<< "\n" 
 << orders.at(id).getdueDate() << endl; 
 
 string choice2 = ""; 
-cout << "Would you to like to update it's information?\n"; 
+cout << "Would you to like to update it's information? (yes,no)\n"; 
 cout << ">> "; 
 cin >> choice2; 
-if (choice2 == "Yes"){
+
+
+if (orders.at(id).getStatus() == "complete"|| orders.at(id).getStatus() == "cancelled"){
+cout << "You can update orders that have completed or cancelled";
+return;
+
+} else if (choice2 == "yes"){
 string choice = "";
-cout << "Do you need to assign the order to a station?(yes,no)\n";
+cout << "Do you need to assign the order to a station? (yes,no)\n";
 cout << ">> ";
 cin >> choice; 
 
 if (choice == "yes"){
+
+	while(v != "true"){
 	int checkID = 0;
         cout << "Please enter the id of the station you want to use\n"; 
-        cout << checkID;
-
+        cin >> checkID;
+		if (checkID > 0){
+			cout << "station ID cannot be zero\n\n";
+			continue;
+		} else if (!(cin >> checkID)){
+			 cout << "station ID cannot be a string\n\n";
+                        continue;
+		}
         
-	auto it = count_if(station.begin(), station.end(), [checkID] (const Orders& station) {return station.getStationID() == checkID;});  
+	auto it = count_if(stations.begin(), stations.end(), [checkID] (const Orders& stations) {return stations.getStationID() == checkID;});  
         if (it != 0){
-                
-        } 
+                orders.at(id).setStationID(checkID);
+        }
+        v = "true"; 
 }
-
-
+}
+v = "";
+	while (v != "true"){
 cout << "quantity completed: "; 
 cin >> complete;
-orders.at(id).setquantityComplete(complete);
 
-cout << "Priority: "; 
+if (complete < 0){
+cout << "complete product amount cannot be below zero\n\n";
+continue;
+} 
+
+if (complete < orders.at(id).getquantityComplete()){
+	cout << "the amount of complete production cannot go lower than the current amount!\n";
+	continue;
+}
+
+if (complete > orders.at(id).getquantityOrdered()){
+	cout << "amount complete cannot execeed amount ordered!\n";
+	continue;
+}
+
+if (complete == orders.at(id).getquantityOrdered()){
+orders.at(id).setStatus("complete");
+cout << "Orders status has been set to complete!";
+}
+orders.at(id).setquantityComplete(complete);
+	v = "true";
+}
+v = "";
+
+
+while (v != "true"){
+cout << "Priority: (High, Medium, Low) "; 
 cin >> priority;
 
 if (priority == "High" || priority == "Medium" || priority == "Low"){
@@ -183,80 +297,129 @@ if (priority == "High" || priority == "Medium" || priority == "Low"){
 orders.at(id).setPriority(priority);
 } else {
         cout << "Please make sure the priority statuses are High, Medium, or Low";
-
+	continue;
+}
+v = "true";
 }
 
-cout << "Status: "; 
+v = "";
+
+
+while (v != "true"){
+cout << "Status: (pending, in-progress, on-hold, cancelled, complete)"; 
+cout << ">> ";
 cin >> status; 
+string vS = "";
+if ( status == "in-progress" || priority == "on-hold"){
+	int stationID = orders.at(id).getStationID();
+	 auto find = count_if(orders.begin(), orders.end(), [stationID] (const auto& orders) {return orders.second.getStationID() == stationID;});
+	 if (find == 0){
+		cout << "You must have a workstation assigned!\n\n";
+		       while(vS != "true"){
+        int checkID = 0;
+        cout << "Please enter the id of the station you want to use\n"; 
+        cout << checkID;
+                if (checkID <= 0){
+                        cout << "station ID cannot be zero\n\n";
+                        continue;
+                } else if (!(cin >> checkID)){
+                         cout << "station ID cannot be a string\n\n";
+                        continue;
+                }
 
-if (status == "Pending" || status == "In-Progress" || priority == "On-Hold"){
+        auto it = count_if(stations.begin(), stations.end(), [checkID] (const Orders& stations) {return stations.getStationID() == checkID;});  
+        if (it != 0){
+                orders.at(id).setStationID(checkID);
+        } 
+        vS = "true"; 
+}
 
- orders.at(id).setStatus(status);
+	 } else if (status == "cancelled"){
+	orders.at(id).setStatus(status);
+	v = "true";
+	 } else if (status == "complete"){
+		if  (orders.at(id).getquantityOrdered() != orders.at(id).getquantityComplete()){
+			cout << "Your order has not met completion requirements!\n\n";
+			continue;
+		} else {
+		orders.at(id).setStatus(status);
+		v = "true";
+		}
+	 } 
+	  orders.at(id).setStatus(status);
+        v = "true";
+	  
  } else {
-         cout << "Please make sure the statuses are Pending, In-Progress, or On-Hold";
+         cout << "Please make sure the statuses are pending, in-progress, or on-hold, completed or cancelled\n\n";
+         continue;
  }
-
+}
 
  cout << "All data has been updated";
 
 outputFile(orders);
-} else {
-	cout << "update cancelled";
+} else if (orders.at(id).getStatus() == "complete"|| orders.at(id).getStatus() == "cancelled") {
+	cout << "you cannot update a cancelled or completed order!\n\n";
 
-	return;
+} else {
+cout << "Update cancelled!\n\n";
 }
 }
 
 
 void Orders::filterOrders(const map<int, Orders>& orders){
 string choice = "";
-string filter = 0;
+string filter = "";
 	while (filter != "3"){
 	cout << "Please choose a method of filtering\n"
 	<< "1. filter by priority\n"
 	<< "2. filter by status \n 2a. in-progress \n 2b.on-hold \n 2c. pending\n"
-	<< "3. exit filter";
+	<< "3. exit filter\n";
 	cout << ">> ";
 	cin >> filter; 
 
 
 		if (filter == "1"){
-		for_each(orders.begin(), orders.end(), [] (const auto& orders) {if(orders.second.getPriority() == "High" || orders.second.getPriority() == "Low"){
+		cout << "\n\n\n";
+		for_each(orders.begin(), orders.end(), [] (const auto& orders) {if(orders.second.getPriority() == "High" || orders.second.getPriority() == "Medium" ||orders.second.getPriority() == "Low"){
 		
 		
 
-			cout << orders.second.getProdID() << orders.second.getquantityOrdered()
-			<< orders.second.getquantityComplete() << orders.second.getStatus() << orders.second.getPriority() << orders.second.getstationName();
+			cout << orders.second.getProdID() << " " << orders.second.getquantityOrdered() << " "
+			<< orders.second.getquantityComplete()<< " " << orders.second.getStatus()<< " " << orders.second.getPriority()<< " " << orders.second.getstationName() << "\n";
 
 	                
 
 			}
 		   });
 		} else if (filter == "2a") {
+		cout << "\n\n\n";
 			    for_each(orders.begin(), orders.end(), [] (const auto& orders) {if(orders.second.getStatus() == "in-progress"){
 
-				cout << orders.second.getProdID() << orders.second.getquantityOrdered()
-                         << orders.second.getquantityComplete() << orders.second.getStatus() << orders.second.getPriority() << orders.second.getstationName();
+				cout << orders.second.getProdID()<< " " << orders.second.getquantityOrdered()<< " "
+                         << orders.second.getquantityComplete()<< " " << orders.second.getStatus()<< " " << orders.second.getPriority()<< " " << orders.second.getstationName() << "\n";
 
 
                          }
                     });
 
 		} else if (filter == "2b"){
+		cout << "\n\n\n";
 			         for_each(orders.begin(), orders.end(), [] (const auto& orders) {if(orders.second.getStatus() == "on-hold"){
 
-				cout << orders.second.getProdID() << orders.second.getquantityOrdered()
-                         << orders.second.getquantityComplete() << orders.second.getStatus() << orders.second.getPriority() << orders.second.getstationName();
+				cout << orders.second.getProdID()<< " " << orders.second.getquantityOrdered()<< " "
+                         << orders.second.getquantityComplete()<< " " << orders.second.getStatus()<< " " << orders.second.getPriority()<< " " << orders.second.getstationName() << "\n";
 
 
                          }
                     });
 
 		} else if (filter == "2c"){
+		cout << "\n\n\n";
 			         for_each(orders.begin(), orders.end(), [] (const auto& orders) {if(orders.second.getStatus() == "pending"){
 
-			         cout << orders.second.getProdID() << orders.second.getquantityOrdered()
-                         << orders.second.getquantityComplete() << orders.second.getStatus() << orders.second.getPriority() << orders.second.getstationName();
+			         cout << orders.second.getProdID()<< " " << orders.second.getquantityOrdered()<< " "
+                         << orders.second.getquantityComplete()<< " " << orders.second.getStatus()<< " " << orders.second.getPriority()<< " " << orders.second.getstationName() << "\n";
 
 
                          }
@@ -267,14 +430,6 @@ string filter = 0;
 			continue;
 		}
 	}
-	cout << "enter 'back' to go back to menu\n"; 
-	cout << "Command"; 
-	cin >> choice;
-	if (choice == "back"){
-	return;
-	} else {
-		cout << "Not valid please enter valid command!";
-	}
 
  
 }
@@ -284,7 +439,8 @@ string filter = 0;
 void Orders::sortOrders(map<int, Orders>& orders){
 	int choice = 0;
 	string choice2 = "";
-	vector<Orders> MapSort; 
+	
+	vector< pair<int, Orders>> MapSort(orders.begin(), orders.end()); 
 	cout << "How would you like to sort the data?\n"
 	<< "1. By quantity\n"
 	<< "2. by due date\n";
@@ -292,40 +448,25 @@ void Orders::sortOrders(map<int, Orders>& orders){
 	cin  >> choice; 
 
 	if (choice == 1){
-		     sort(MapSort.begin(), MapSort.end(), [] (const Orders& a, const Orders& b) {return a.getquantityOrdered() < b.getquantityOrdered();});
+		     sort(MapSort.begin(), MapSort.end(), [] (const auto& a, const auto& b) {return a.second.getquantityOrdered() > b.second.getquantityOrdered();});
                  int number = 0;
  
-                 for (Orders o : MapSort){
-                           cout << number++ << ") "  << o.getProdID() << o.getquantityOrdered()
-                  << o.getquantityComplete() << o.getStatus() << o.getPriority() << o.getstationName();
+                 for (const auto& [key, o] : MapSort){
+                           cout << number++ << ") " << " "  << o.getProdID()<< " " << o.getquantityOrdered() << " "
+                  << o.getquantityComplete() << " " << o.getStatus() << " " << o.getPriority() << " " << o.getstationName() << "\n\n";
          		}
-          
-	          cout << "enter 'back' to go back to menu\n"; 
-       		 cout << "Command"; 
-       		 cin >> choice2;
-        	if (choice2 == "back"){
-                	return;
-        	} else {
-                	cout << "Not valid please enter valid command!";
-        	}
+         
 
 	} else if (choice == 2){
-		 sort(MapSort.begin(), MapSort.end(), [] (const Orders& a, const Orders& b) {return a.getdueDate() < b.getdueDate();});
+		 sort(MapSort.begin(), MapSort.end(), [] (const auto& a, const auto& b) {return a.second.getdueDate() > b.second.getdueDate();});
 		int number = 0;
 		
-		for (Orders o : MapSort){
-			  cout << number++ << ") "  << o.getProdID() << o.getquantityOrdered()
-                 << o.getquantityComplete() << o.getStatus() << o.getPriority() << o.getstationName();
+		for (const auto& [Key, o] : MapSort){
+			  cout << number++ << ") "  << o.getProdID() << " " << o.getquantityOrdered() << " "
+                 << o.getquantityComplete() << " " << o.getStatus()<< " " << o.getPriority() << " " << o.getstationName() << "\n\n";
 		}
 
-	   	cout << "enter 'back' to go back to menu\n"; 
-        	cout << "Command"; 
-        	cin >> choice2;
-        	if (choice2 == "back"){
-               	return;
-        	} else {
-                	cout << "Not valid please enter valid command!";
-        	}
+	   	
 
 		
 	} else {
@@ -343,37 +484,20 @@ void Orders::displayProducts(const vector<Orders>& products){
 int number = 0;
 	cout << "All products \n";
  for (Orders p : products){
-	cout << number++ << ".)" << p.getproductName() << p.getproductCategory() <<  p.getproductTime() << p.getcostPerUnit() << "\n";
+	cout << number++ << ".)" << " " << p.getproductName() << " " << p.getproductCategory() <<" " <<  p.getproductTime() << " " << p.getcostPerUnit() << "\n";
  }
-
-string choice = "";
-     cout << "enter 'back' to go back to menu\n"; 
-         cout << "Command"; 
-         cin >> choice;
-         if (choice == "back"){
-                return;
-         } else {
-                 cout << "Not valid please enter valid command!";
-         }
+	cout << "\n\n\n";
 
 }
 
 void Orders::displayStations(const list<Orders>& station){
 int number = 0;
 	for (Orders s : station){
-	cout << number++ << ".)" << s.getstationName() << s.getDepartment() << s.getOpStatus() << "\n"; 
+	cout << number++ << ".)" << " "<< s.getstationName() << " " << s.getDepartment() << " " << s.getOpStatus() << "\n"; 
 	}
 
 
-	string choice = "";
-        cout << "enter 'back' to go back to menu\n"; 
-          cout << "Command"; 
-          cin >> choice;
-          if (choice == "back"){
-                  return;
-          } else {
-                  cout << "Not valid please enter valid command!";
-          }
+	cout << "\n\n";
 
 
 } 
@@ -381,7 +505,7 @@ int number = 0;
 
 
 
-void Orders::report(const map<int, Orders>& orders){
+void Orders::report(const map<int, Orders>& orders, const vector<Orders>& products){
 
 int stations1 = 0;
 int stations2 = 0; 
@@ -391,65 +515,102 @@ int ordersID = 0;
 int ordersPending = 0; 
 int ordersinProgress = 0; 
 int ordersonHold = 0; 
-int total = 0; 
+int Total = 0; 
 int totalRemaining = 0;
 int totalCost =0; 
 int average = 0; 
+int complete = 0; 
+int cancelled = 0;
+int High = 0;
+int Medium = 0;
+int Low = 0;
+int incompleteHigh = 0;
 
 ordersID = orders.size();
 
-ordersPending = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "Pending" ? 1 : 0);}); 
+ordersPending = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "pending" ? 1 : 0);}); 
 ordersinProgress = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "in-progress"? 1 : 0);}); 
 ordersonHold = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "on-hold" ? 1 : 0);}); 
+complete = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "complete" ? 1 : 0);});
+cancelled = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getStatus() == "cancelled" ? 1 : 0);});  
+High = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getPriority() == "High" ? 1 : 0);});
+Medium = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getPriority() == "Medium" ? 1 : 0);});  
+Low = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getPriority() == "Low" ? 1 : 0);}); 
+incompleteHigh = accumulate(orders.begin(), orders.end(),0, [] (int total, const auto& orders) {return total + (orders.second.getPriority() == "High" && orders.second.getStatus() == "in-progress" ? 1 : 0);});
 
-total = accumulate(orders.begin(), orders.end(), 0,  [] (int total, const auto& orders) {return total + (orders.second.getquantityComplete());}); 
+
 totalRemaining = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getquantityOrdered());}); 
+Total = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getquantityComplete());}); 
+totalCost = accumulate(orders.begin(), orders.end(), 0, [products] (int total, const auto& orders) {
+	int id = orders.second.getProdID();
+	double cost = 0.0;
+	auto it =  find_if(products.begin(), products.end(), [id] (const auto& products) {return products.getProdID() == id;});
+	if (it != products.end()){
+	 cost = (*it).getcostPerUnit();
+	} 
+	int comp = orders.second.getquantityComplete();
+	 total =  cost * comp;
+	return total;	
 
+}); 
 
-totalCost = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getcostPerUnit());}); 
+ 
 
 stations1 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1001 ? 1 : 0);});
 stations2 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1002 ? 1 : 0);});
-stations2 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1003 ? 1 : 0);}); 
-stations2 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1004 ? 1 : 0);});  
+stations3 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1003 ? 1 : 0);}); 
+stations4 = accumulate(orders.begin(), orders.end(), 0, [] (int total, const auto& orders) {return total + (orders.second.getStationID() == 1004 ? 1 : 0);});  
 average = totalRemaining / ordersID;
 cout << "WORKSHOP REPORT\n"
-<< setw(15) << "you currently have " << ordersID << " orders\n "
-<<setw(15) << ordersPending << " are pending\n " << setw(15) << ordersinProgress << setw(15) << " are in-progress\n " << ordersonHold << " are on-hold\n"
-<< "\n\n" 
-<< setw(15) << "currently a total of " << total << " Units have been produced " << "there are still " << total - totalRemaining << " Units left\n"
-<< setw(15) << "station 1001 has " << stations1 << " orders on hand\n" 
-<< setw(15) << "station 1002 has " << stations2 << " orders on hand\n" 
-<< setw(15) << "station 1003 has " << stations3 << " orders on hand\n" 
-<< setw(15) << "station 1004 has " << stations4 << " orders on hand\n" 
-<< "\n\n"
+<< "------------------------------------------------------------\n"
+<< "------------------------------------------------------------\n"
+<< setw(10) << "you currently have " << ordersID << " orders\n"
+<< setw(10) << ordersPending << " are pending\n " << setw(10) << ordersinProgress << " are in-progress\n " << setw(10) << ordersonHold << " are on-hold\n"
+<< setw(10) << complete << " have been completed\n" << setw(10) << cancelled << " have been cancelled\n"
+<< "\n"
+<< setw(15) << "we have "  << High << " orders on High priority\n" << setw(15) << Medium << " on Medium priority\n" << setw(15) << Low << " on Low priority\n"
+<< setw(15) <<"there are also " << setw(15) << incompleteHigh << " of orders on High priority that are not done\n" 
+<< "\n" 
+<< setw(20) << "currently a total of " << Total << " Units have been produced " << "there are still " << totalRemaining - Total << " Units left\n"
+<< setw(20) << "station 1001 has " << stations1 << " orders on hand\n" 
+<< setw(20) << "station 1002 has " << stations2 << " orders on hand\n" 
+<< setw(20) << "station 1003 has " << stations3 << " orders on hand\n" 
+<< setw(20) << "station 1004 has " << stations4 << " orders on hand\n" 
+<< "\n"
 << setw(15) << "Current Costs total up to " << totalCost << "\n" 
-<< setw(15) << "On average we get about " << average << " Units per order";
+<< setw(10) << "On average we get about " << average << " Units per order\n";
 
 string Save = "";
-cout << "Would you like to save report? (yes, no)";
+cout << "Would you like to save report? (yes, no): ";
+cin >> Save;
 if (Save == "yes"){
 	ofstream outReport("reports.txt"); 
 	if (!outReport.is_open()){
 	cout << "File not found!";
 	} else {
 		outReport << "WORKSHOP REPORT\n"
+<< "------------------------------------------------------------\n"
+ << "------------------------------------------------------------\n"
 << setw(15) << "you currently have " << ordersID << " orders\n "
-<<setw(15) << ordersPending << " are pending\n " << setw(15) << ordersinProgress << setw(15) << " are in-progress\n " << ordersonHold << " are on-hold\n" 
-<< setw(15) << "currently a total of " << total << " Units have been produced " << "there are still " << total - totalRemaining << " Units left\n"
-<< "\n\n"
+<<setw(15) << ordersPending << " are pending\n " << setw(15) << ordersinProgress << " are in-progress\n " << setw(15) << ordersonHold << " are on-hold\n" 
+<< setw(15) << "currently a total of " << Total << " Units have been produced " << "there are still " << Total - totalRemaining << " Units left\n"
+ << setw(10) << complete << " have been completed\n" << setw(10) << cancelled << " have been cancelled\n"
+ << "\n"
+ << setw(15) << "we have " << High << " orders on High priority\n" << setw(15) << Medium << " on Medium priority\n" << setw(15) << Low << " on Low priority\n" 
+ << setw(15) << "there are also " << incompleteHigh << " of orders on High priority that are not done\n" 
+<< "\n"
 << setw(15) << "station 1001 has " << stations1 << " orders on hand\n" 
 << setw(15) << "station 1002 has " << stations2 << " orders on hand\n" 
 << setw(15) << "station 1003 has " << stations3 << " orders on hand\n" 
 << setw(15) << "station 1004 has " << stations4 << " orders on hand\n"
-<< "\n\n" 
+<< "\n" 
 << setw(15) << "Current Costs total up to " << totalCost << "\n" 
-<< setw(15) << "On average we get about " << average << " Units per order";
-
+<< setw(15) << "On average we get about " << average << " Units per order\n";
+cout << "Saved! to reports.txt"; 
 	}
 } else {
 
-
+cout << "\n\n";
   return;
 } 
 
