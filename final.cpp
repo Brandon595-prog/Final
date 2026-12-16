@@ -16,11 +16,12 @@ using namespace std;
 void Orders::displayOrders(const map<int, Orders>& orders)
 {
 		
-		cout << fixed << setprecision(5) << "ALL Orders\n";
+		cout << "ALL Orders\n";
 		cout << "-----------------------------------------\n";
+		cout << "Order ID " << setw(10) << " Product ID " << setw(10) << " Amount ordered " << setw(10) << " Amount Complete " << setw(10)  << " Order status "<< setw(15)  << " Station Name " << setw(15) << " Due Date \n";
 		for (const auto& [id, o] : orders){
-		cout << id  << ") "  << " " << o.getProdID() << " "  << o.getquantityOrdered()
-		 << " "  << o.getquantityComplete() <<" "  << o.getStatus() << " " << setw(10) << o.getPriority()<< " "  << o.getstationName() << " " << o.getdueDate() << "\n";
+		cout << setw(5) << id  << ") "<< setw(10)  << o.getquantityOrdered()
+		 << setw(10)  << o.getquantityComplete() << setw(20)  << o.getStatus() << setw(20) << o.getPriority()<< setw(10)  << o.getStationID() << setw(25) << o.getdueDate() << "\n";
 	}
 }
 
@@ -501,19 +502,20 @@ void Orders::sortOrders(map<int, Orders>& orders){
 
 
 void Orders::displayProducts(const vector<Orders>& products){
-int number = 0;
+
 	cout << "All products \n";
+	cout <<setw(10) << " Product ID " << setw(24) << " Product Name " << setw(14) << " Product Category " << setw(20) << " Production Time " << setw(16) << " Cost per Unit\n";
  for (Orders p : products){
-	cout << number++ << ".)" << " " << p.getproductName() << " " << p.getproductCategory() <<" " <<  p.getproductTime() << " " << p.getcostPerUnit() << "\n";
+	cout << setw(5) << p.getProdID() << ".) " << setw(24) << p.getproductName() << setw(14) << p.getproductCategory() << setw(20) <<  p.getproductTime() << setw(16) << p.getcostPerUnit() << "\n";
  }
 	cout << "\n\n\n";
 
 }
 
 void Orders::displayStations(const list<Orders>& station){
-int number = 0;
+	cout <<setw(16) << "Station ID" << setw(28) << "Station Name" << setw(24) << "Station Department" << setw(22) << "Operational Status\n";
 	for (Orders s : station){
-	cout << number++ << ".)" << " "<< s.getstationName() << " " << s.getDepartment() << " " << s.getOpStatus() << "\n"; 
+	cout << setw(11) << s.getStationID() <<  ".) " << setw(28) << s.getstationName() << setw(24) << s.getDepartment() << setw(22) << s.getOpStatus() << "\n"; 
 	}
 
 
